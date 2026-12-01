@@ -1,0 +1,9 @@
+{{ define "main" }}
+<main class="article search-page">
+  <h1 class="page-heading">搜索</h1>
+  {{ partial "search-form.html" "" }}
+  <p class="search-meta" id="search-meta">输入关键词开始搜索。</p>
+  <div class="feed" id="search-results"></div>
+  <p class="search-empty" id="search-empty" hidden>没有找到相关文章。</p>
+</main>
+{{ end }}

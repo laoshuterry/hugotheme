@@ -1,0 +1,10 @@
+name = "Fatmouse"
+license = "MIT"
+licenselink = "https://opensource.org/licenses/MIT"
+description = "A personal blog theme aligned to the FatMouse design final (capsule nav, featured home, light/dark)."
+homepage = "https://example.com"
+min_version = "0.146.0"
+tags = ["blog", "responsive", "personal", "light", "dark"]
+
+[author]
+  name = "FatMouse"

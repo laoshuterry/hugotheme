@@ -1,0 +1,8 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $src2 := .Get "src2" -}}
+{{- $alt2 := .Get "alt2" | default "" -}}
+<div class="figures">
+  <img src="{{ $src | relURL }}" alt="{{ $alt }}">
+  {{ with $src2 }}<img src="{{ . | relURL }}" alt="{{ $alt2 }}">{{ end }}
+</div>

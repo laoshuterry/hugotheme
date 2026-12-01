@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{- $count := or site.Params.homepagePostCount 5 -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $featured := index (where $posts "Params.featured" true) 0 -}}
+{{- $rest := $posts -}}
+{{- if $featured -}}
+  {{- $rest = where $posts "Permalink" "ne" $featured.Permalink -}}
+{{- end -}}
+{{- $feedCount := $count -}}
+{{- if $featured }}{{ $feedCount = sub $count 1 }}{{ end -}}
+{{- $feed := first $feedCount $rest -}}
+{{- $dateFormat := or site.Params.dateFormat "Jan 2, 2006" -}}
+<main class="article">
+  {{ with $featured }}
+  <article class="feature">
+    {{ with .Params.categories }}<span class="badge">{{ index . 0 }}</span>{{ end }}
+    <h1 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+    <div class="meta">
+      <span class="meta-item">{{ partial "icons-meta.html" "calendar" }} {{ .Date.Format $dateFormat }}</span>
+      <span class="meta-split"></span>
+      <span class="meta-item">{{ partial "icons-meta.html" "clock" }} {{ partial "reading-time.html" . }}</span>
+    </div>
+    {{ $feat := . }}
+    {{ with .Params.cover }}
+    <a href="{{ $feat.RelPermalink }}"><img class="hero" src="{{ . | relURL }}" alt="{{ $feat.Params.cover_alt | default $feat.Title }}"></a>
+    {{ end }}
+    <p class="excerpt-lead">{{ or .Params.summary .Summary | plainify }}</p>
+    <a class="read-more" href="{{ .RelPermalink }}">Read More <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M9 4.5 12.5 8 9 11.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </article>
+  {{ end }}
+
+  {{ if $feed }}
+  <div class="feed" id="feed">
+    {{ range $feed }}
+      {{ partial "post-item.html" . }}
+    {{ end }}
+  </div>
+  {{ end }}
+</main>
+{{ end }}

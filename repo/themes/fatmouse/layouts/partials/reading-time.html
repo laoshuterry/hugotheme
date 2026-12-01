@@ -1,0 +1,3 @@
+{{- $mins := .ReadingTime -}}
+{{- with .Params.reading_minutes }}{{ $mins = . }}{{ end -}}
+{{- $mins }} Min Reading

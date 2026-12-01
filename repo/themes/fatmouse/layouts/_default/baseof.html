@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ or site.Language.Lang "en" }}" data-index="{{ "index.json" | relURL }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body>
+  <div class="page">
+    {{ partial "header.html" . }}
+    <div class="layout">
+      {{ block "main" . }}{{ end }}
+      {{ partial "sidebar.html" . }}
+    </div>
+  </div>
+  {{ partial "modals.html" . }}
+  {{ $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+  {{ if eq .Layout "search" }}
+    {{ $sjs := resources.Get "js/search.js" | minify | fingerprint }}
+    <script src="{{ $sjs.RelPermalink }}" defer></script>
+  {{ end }}
+</body>
+</html>

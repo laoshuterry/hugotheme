@@ -1,0 +1,46 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>
+  {{- if .IsHome -}}{{ or .Title "Home" }} · {{ site.Title -}}
+  {{- else -}}{{ .Title }} — {{ site.Title -}}
+  {{- end -}}
+</title>
+{{ with or .Description .Summary site.Params.description }}
+<meta name="description" content="{{ . | plainify }}">
+{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+{{ end }}
+{{ range .AlternativeOutputFormats }}
+<link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ .Name }}">
+{{ end }}
+<style>
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("{{ "fonts/PlusJakartaSans.ttf" | relURL }}") format("truetype");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: Inter;
+    src: url("{{ "fonts/Inter.ttf" | relURL }}") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+<script>
+  (function () {
+    var fromHash = (location.hash.match(/theme=(light|dark)/) || [])[1];
+    var fromQuery = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+    var theme = fromHash || fromQuery;
+    if (!theme) {
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+    }
+    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+  })();
+</script>

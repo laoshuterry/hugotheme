@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{- $dateFormat := or site.Params.dateFormat "Jan 2, 2006" -}}
+<article class="article">
+  {{ with .Params.categories }}<span class="badge">{{ index . 0 }}</span>{{ end }}
+  <h1 class="post-title">{{ .Title }}</h1>
+  <div class="meta">
+    <span class="meta-author">
+      {{ with site.Params.author.avatar }}<img src="{{ . | relURL }}" alt="{{ site.Params.author.name }}">{{ end }}
+      <span><span class="by">By</span> {{ or .Params.author site.Params.author.name }}</span>
+    </span>
+    <span class="meta-split"></span>
+    <span class="meta-item">{{ partial "icons-meta.html" "calendar" }} {{ .Date.Format $dateFormat }}</span>
+    <span class="meta-item">{{ partial "icons-meta.html" "clock" }} {{ partial "reading-time.html" . }}</span>
+  </div>
+  {{ with .Params.cover }}
+  <img class="hero" src="{{ . | relURL }}" alt="{{ $.Params.cover_alt | default $.Title }}">
+  {{ end }}
+  <div class="content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

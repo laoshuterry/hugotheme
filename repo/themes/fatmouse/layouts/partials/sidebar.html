@@ -1,0 +1,112 @@
+{{- $isPost := and (eq .Kind "page") (eq .Section "posts") -}}
+{{- $author := site.Params.author -}}
+{{- $dateFormat := or site.Params.dateFormat "Jan 2, 2006" -}}
+{{- $topN := or site.Params.topReadsCount 5 -}}
+<aside class="sidebar">
+  {{ partial "search-form.html" "" }}
+
+  <section class="card{{ if not $isPost }} profile{{ end }}"{{ if .IsHome }} id="about"{{ end }}>
+    <h3>About Author</h3>
+    <div class="author-row">
+      {{ with $author.avatar }}<img src="{{ . | relURL }}" alt="{{ $author.name }}">{{ end }}
+      <div>
+        <strong>{{ $author.name }}</strong>
+        <span>{{ $author.title }}</span>
+      </div>
+    </div>
+    <p class="bio">{{ if $isPost }}{{ or $author.bio_long $author.bio }}{{ else }}{{ or $author.bio $author.bio_long }}{{ end }}</p>
+    {{- if not $isPost }}
+      {{ partial "socials.html" . }}
+    {{- end }}
+  </section>
+
+  {{- if $isPost }}
+    {{- $cats := site.Taxonomies.categories.Alphabetical -}}
+    {{- if $cats }}
+    <section class="card">
+      <h3>Categories</h3>
+      <div class="chips">
+        {{- range $cats }}
+        <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} ({{ .Count }})</a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    {{- $recent := first 3 (where site.RegularPages "Section" "posts") -}}
+    {{- if $recent }}
+    <section class="card">
+      <h3>Recent Posts</h3>
+      <div class="recent">
+        {{- range $recent }}
+        <a class="recent-item" href="{{ .RelPermalink }}">
+          {{ with or .Params.thumb .Params.cover }}<img src="{{ . | relURL }}" alt="">{{ end }}
+          <div>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $dateFormat }}</time>
+            <strong>{{ .Title }}</strong>
+          </div>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  {{- else }}
+    {{- $ranked := slice -}}
+    {{- range where site.RegularPages "Section" "posts" -}}
+      {{- $ranked = $ranked | append . -}}
+    {{- end -}}
+    {{- $ranked = sort $ranked "Params.reads" "desc" -}}
+    {{- $top := first $topN $ranked -}}
+    {{- if $top }}
+    <section class="card">
+      <h3>Top Reads</h3>
+      <div class="top-list">
+        {{- range $i, $p := $top }}
+        <a class="top-item" href="{{ $p.RelPermalink }}">
+          <span class="thumb">
+            {{ with or $p.Params.thumb $p.Params.cover }}<img src="{{ . | relURL }}" alt="">{{ end }}
+            <span class="rank">{{ add $i 1 }}</span>
+          </span>
+          <div>
+            <time>{{ lang.FormatNumber 0 (or $p.Params.reads 0) }} reads</time>
+            <strong>{{ $p.Title }}</strong>
+          </div>
+        </a>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  {{- end }}
+
+  {{- with site.Taxonomies.tags }}
+  <section class="card">
+    <h3>Tags</h3>
+    <div class="chips">
+      {{- range .Alphabetical }}
+      <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if not $isPost }}
+    {{- $pages := where site.RegularPages "Section" "posts" -}}
+    {{- $groups := $pages.GroupByDate "January 2006" -}}
+    {{- if $groups }}
+    <section class="card">
+      <h3>Archive</h3>
+      <ul class="archive">
+        {{- range $groups }}
+        {{- $id := (index .Pages 0).Date.Format "2006-01" -}}
+        <li>
+          <a href="{{ "archives/" | relURL }}#{{ $id }}">
+            <span>{{ .Key }}</span>
+            <span class="count">{{ len .Pages }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- end }}
+</aside>

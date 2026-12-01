@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $dateFormat := or site.Params.dateFormat "Jan 2, 2006" -}}
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+<main class="article">
+  <h1 class="page-heading">{{ or .Title "归档" }}</h1>
+  {{ with .Content }}<div class="page-intro content">{{ . }}</div>{{ end }}
+  {{ range $pages.GroupByDate "January 2006" }}
+    {{ $id := (index .Pages 0).Date.Format "2006-01" }}
+    <section class="archive-group" id="{{ $id }}">
+      <h2>{{ .Key }}</h2>
+      <div class="feed">
+        {{ range .Pages }}
+          {{ partial "post-item.html" . }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</main>
+{{ end }}

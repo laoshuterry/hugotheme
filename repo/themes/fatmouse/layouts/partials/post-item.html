@@ -1,0 +1,19 @@
+{{- $dateFormat := or site.Params.dateFormat "Jan 2, 2006" -}}
+<article class="item">
+  <a href="{{ .RelPermalink }}">
+    {{ with or .Params.cover .Params.thumb }}
+    <img src="{{ . | relURL }}" alt="">
+    {{ end }}
+  </a>
+  <div>
+    {{ with .Params.categories }}
+      <span class="badge">{{ index . 0 }}</span>
+    {{ end }}
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ or .Params.summary .Summary | plainify }}</p>
+    <div class="meta">
+      <span class="meta-item">{{ partial "icons-meta.html" "calendar" }} {{ .Date.Format $dateFormat }}</span>
+      <span class="meta-item">{{ partial "icons-meta.html" "clock" }} {{ partial "reading-time.html" . }}</span>
+    </div>
+  </div>
+</article>

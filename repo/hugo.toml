@@ -1,0 +1,168 @@
+# FatMouse personal blog — example site using the fatmouse theme.
+# Visual source: /workspace/projects/blog/design/final/ (do not modify that folder).
+baseURL = "https://example.com/"
+title = "Zaya"
+theme = "fatmouse"
+defaultContentLanguage = "en"
+enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 40
+pluralizeListTitles = false
+
+[languages.en]
+  label = "English"
+  weight = 1
+  locale = "en"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  description = "Writing about the intersection of tech, startups, and modern business."
+  homepagePostCount = 5
+  topReadsCount = 5
+  # Default date style matches the design: "Mar 28, 2025"
+  dateFormat = "Jan 2, 2006"
+
+[params.author]
+  name = "Zaya Corinne"
+  title = "Tech & Business Blogger"
+  bio = "Writing about the intersection of tech, startups, and modern business."
+  bio_long = "Zaya writes about the intersection of tech, startups, and modern business. Blending insight with experience, they share fresh perspectives for curious minds and ambitious builders."
+  avatar = "/images/avatar.png"
+
+# Social icons are rendered from this list, in order.
+# Leave url (and qr) empty, or comment out an item, and it will not appear.
+# WeChat / similar apps: set qr to an image path instead of a fake profile URL.
+
+# Items with a url or qr are shown, in this list order.
+# Demo site only fills GitHub / X / Telegram / RSS / Email, matching the final design.
+# Add your own links below; WeChat should use qr (an image path), not a fake profile URL.
+[[params.social]]
+  id = "wechat"
+  name = "微信"
+  qr = ""
+  hint = "微信扫码关注"
+
+[[params.social]]
+  id = "weibo"
+  name = "微博"
+  url = ""
+
+[[params.social]]
+  id = "xiaohongshu"
+  name = "小红书"
+  url = ""
+
+[[params.social]]
+  id = "bilibili"
+  name = "Bilibili"
+  url = ""
+
+[[params.social]]
+  id = "douyin"
+  name = "抖音"
+  url = ""
+
+[[params.social]]
+  id = "zhihu"
+  name = "知乎"
+  url = ""
+
+[[params.social]]
+  id = "douban"
+  name = "豆瓣"
+  url = ""
+
+[[params.social]]
+  id = "github"
+  name = "GitHub"
+  url = "https://github.com/example"
+
+[[params.social]]
+  id = "x"
+  name = "X"
+  url = "https://x.com/example"
+
+[[params.social]]
+  id = "telegram"
+  name = "Telegram"
+  url = "https://t.me/example"
+
+[[params.social]]
+  id = "instagram"
+  name = "Instagram"
+  url = ""
+
+[[params.social]]
+  id = "youtube"
+  name = "YouTube"
+  url = ""
+
+[[params.social]]
+  id = "linkedin"
+  name = "LinkedIn"
+  url = ""
+
+[[params.social]]
+  id = "facebook"
+  name = "Facebook"
+  url = ""
+
+[[params.social]]
+  id = "mastodon"
+  name = "Mastodon"
+  url = ""
+  rel = "me"
+
+[[params.social]]
+  id = "rss"
+  name = "RSS"
+  url = "/index.xml"
+
+[[params.social]]
+  id = "email"
+  name = "Email"
+  url = "mailto:hello@example.com"
+
+[menus]
+  [[menus.main]]
+    name = "首页"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "文章"
+    pageRef = "/posts"
+    weight = 2
+  [[menus.main]]
+    name = "关于"
+    pageRef = "/about"
+    weight = 3
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+    lineNos = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+
+[privacy]
+  [privacy.youtube]
+    disable = true
+  [privacy.twitter]
+    disable = true
+  [privacy.instagram]
+    disable = true

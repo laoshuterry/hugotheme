@@ -1,0 +1,32 @@
+{{- $items := slice -}}
+{{- range site.Params.social -}}
+  {{- $id := lower (or .id .name "") -}}
+  {{- $url := trim (or .url "") " " -}}
+  {{- $qr := trim (or .qr "") " " -}}
+  {{- if and (eq $id "rss") (eq $url "") -}}
+    {{- $url = "index.xml" | relURL -}}
+  {{- end -}}
+  {{- if and (eq $id "email") $url (not (or (hasPrefix $url "mailto:") (hasPrefix $url "http"))) -}}
+    {{- $url = printf "mailto:%s" $url -}}
+  {{- end -}}
+  {{- if or $url $qr -}}
+    {{- $items = $items | append (dict "id" $id "name" (or .name $id) "url" $url "qr" $qr "hint" (or .hint "") "rel" (or .rel "")) -}}
+  {{- end -}}
+{{- end -}}
+{{- if $items }}
+<ul class="socials">
+  {{- range $items }}
+  <li>
+    {{- if .qr }}
+    <a href="#" data-qr="{{ .qr | relURL }}" data-qr-name="{{ .name }}" data-qr-hint="{{ or .hint "扫描二维码" }}" aria-label="{{ .name }}" title="{{ .name }}">
+      {{ partial "icon.html" (dict "id" .id) }}
+    </a>
+    {{- else }}
+    <a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}"{{ if or (eq .id "rss") (hasPrefix .url "http") }} target="{{ if eq .id "rss" }}_self{{ else }}_blank{{ end }}"{{ end }}{{ if and (ne .id "rss") (hasPrefix .url "http") }} rel="{{ or .rel "noopener noreferrer" }}"{{ end }}>
+      {{ partial "icon.html" (dict "id" .id) }}
+    </a>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end -}}

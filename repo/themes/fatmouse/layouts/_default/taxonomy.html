@@ -1,0 +1,10 @@
+{{ define "main" }}
+<main class="article">
+  <h1 class="page-heading">{{ .Title }}</h1>
+  <div class="chips">
+    {{ range .Pages }}
+    <a class="chip" href="{{ .RelPermalink }}">{{ .Title }} ({{ len .Pages }})</a>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

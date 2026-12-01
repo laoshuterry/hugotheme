@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How UI/UX Impacts Business Growth — Zaya</title>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("fonts/PlusJakartaSans.ttf") format("truetype");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("fonts/Inter.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f3f6ff;
+      --text: #6f7684;
+      --text-strong: #16181d;
+      --text-soft: #8b919e;
+      --card: #f4f6fb;
+      --card-border: rgba(120, 130, 160, 0.14);
+      --chip: #fbfcff;
+      --chip-border: rgba(120, 130, 160, 0.18);
+      --nav: rgba(252, 253, 255, 0.78);
+      --nav-border: rgba(160, 170, 195, 0.22);
+      --nav-shadow: 0 10px 30px rgba(40, 55, 100, 0.07);
+      --input: #f4f6fb;
+      --link: #5c6370;
+      --link-active: #1a1c21;
+      --btn-dark: #2a2d35;
+      --btn-dark-fg: #f3f4f6;
+      --btn-light: #f6f7fb;
+      --btn-light-border: rgba(160, 170, 195, 0.28);
+      --divider: rgba(120, 128, 148, 0.28);
+      --radius-card: 18px;
+      --radius-chip: 10px;
+      --font-ui: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+      --font-body: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #12141a;
+      --text: #9aa1ae;
+      --text-strong: #f2f3f5;
+      --text-soft: #7d8490;
+      --card: #1a1d26;
+      --card-border: rgba(255, 255, 255, 0.06);
+      --chip: #222631;
+      --chip-border: rgba(255, 255, 255, 0.08);
+      --nav: rgba(28, 31, 40, 0.92);
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --nav-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --input: #1a1d26;
+      --link: #b0b6c0;
+      --link-active: #f2f3f5;
+      --btn-dark: #eceef3;
+      --btn-dark-fg: #1a1c21;
+      --btn-light: #2a2e38;
+      --btn-light-border: rgba(255, 255, 255, 0.08);
+      --divider: rgba(255, 255, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--text); }
+    body {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .page {
+      width: min(1000px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 24px 0 88px;
+    }
+
+    /* Floating pill nav */
+    .nav {
+      width: min(640px, 100%);
+      margin: 0 auto 48px;
+      height: 54px;
+      padding: 0 10px 0 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--nav);
+      border: 1px solid var(--nav-border);
+      border-radius: 999px;
+      box-shadow: 0 8px 28px rgba(40, 55, 100, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .logo {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      color: var(--text-strong);
+      margin-right: auto;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--link);
+      padding: 6px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-links a.is-active { color: var(--link-active); font-weight: 600; }
+    .nav-links a .caret {
+      width: 10px; height: 10px;
+      opacity: 0.7;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 10px; }
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .icon-btn.light {
+      background: var(--btn-light);
+      border: 1px solid var(--btn-light-border);
+      color: var(--text-strong);
+    }
+    .icon-btn.dark {
+      background: var(--btn-dark);
+      color: var(--btn-dark-fg);
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 250px;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* Article */
+    .badge {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--chip);
+      border: 1px solid var(--chip-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      margin-bottom: 14px;
+    }
+    .post-title {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.18;
+      letter-spacing: -0.035em;
+      color: var(--text-strong);
+      margin: 0 0 18px;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+    .meta-author {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta-author img {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .meta-author .by { color: var(--text-soft); }
+    .meta-split {
+      width: 1px;
+      height: 14px;
+      background: var(--divider);
+    }
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-item svg { width: 14px; height: 14px; color: var(--text-soft); flex-shrink: 0; }
+
+    .hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 28px;
+    }
+
+    .article p {
+      margin: 0 0 1.15em;
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+    .article h2 {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+      color: var(--text-strong);
+      margin: 1.6em 0 0.7em;
+    }
+    .figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 28px 0 8px;
+    }
+    .figures img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 16px;
+    }
+
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 18px; padding-top: 36px; }
+    .search {
+      display: flex;
+      align-items: center;
+      background: var(--input);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      height: 46px;
+      padding: 0 14px 0 16px;
+    }
+    .search input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-strong);
+    }
+    .search input::placeholder { color: #9aa1ad; }
+    html[data-theme="dark"] .search input::placeholder { color: #6d7380; }
+    .search svg { width: 16px; height: 16px; color: var(--text-soft); flex-shrink: 0; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-card);
+      padding: 20px 18px 18px;
+    }
+    .card h3 {
+      font-family: var(--font-ui);
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text-strong);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .author-row img {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .author-row strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+    .author-row span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 1px;
+    }
+    .card .bio {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--chip);
+      border: 1px solid var(--chip-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .recent { display: flex; flex-direction: column; gap: 14px; }
+    .recent-item { display: flex; gap: 12px; align-items: center; }
+    .recent-item img {
+      width: 68px; height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .recent-item time {
+      display: block;
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+    }
+    .recent-item strong {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.4;
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 900px) {
+      .page { width: min(100% - 32px, 1000px); padding-top: 16px; }
+      .layout { grid-template-columns: 1fr; gap: 36px; }
+      .sidebar { padding-top: 0; }
+      .post-title { font-size: 28px; }
+      .nav { margin-bottom: 32px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <a class="logo" href="#">Zaya</a>
+      <nav class="nav-links">
+        <a href="#">Home <svg class="caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="is-active" href="#">Blog <svg class="caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#">About</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn light" id="theme-toggle" type="button" aria-label="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.1" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M8 1.6v1.4M8 13v1.4M1.6 8h1.4M13 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="icon-btn dark" type="button" aria-label="More">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="8" cy="3.5" r="1.15"/>
+            <circle cx="8" cy="8" r="1.15"/>
+            <circle cx="8" cy="12.5" r="1.15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <article class="article">
+        <span class="badge">Business</span>
+        <h1 class="post-title">How UI/UX Impacts Business Growth</h1>
+        <div class="meta">
+          <span class="meta-author">
+            <img src="images/avatar.png" alt="Zaya Corinne" />
+            <span><span class="by">By</span> Zaya Corinne</span>
+          </span>
+          <span class="meta-split"></span>
+          <span class="meta-item">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.5h12M5.2 2v2.2M10.8 2v2.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Mar 28, 2025
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5.2V8l2 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            3 Min Reading
+          </span>
+        </div>
+
+        <img class="hero" src="images/hero.jpg" alt="Designer working at a computer in neon light" />
+
+        <p>No-code platforms empower businesses and individuals to create websites without coding expertise. Tools like Webflow, Bubble, and Wix allow for rapid prototyping, automation, and customization. While no-code solutions simplify development, they may lack flexibility compared to traditional coding. However, they democratize web creation, making digital presence more accessible than ever.</p>
+        <p>In this post, we’ll explore why no-code tools are on the rise, how they’re changing the landscape of web development, and what you should consider if you’re thinking about using them in your next project.</p>
+
+        <h2>What Is No-Code Development?</h2>
+        <p>No-code development refers to the use of visual software platforms that allow users to build websites, apps, and workflows through drag-and-drop interfaces instead of traditional coding. Tools like Webflow, Bubble, and Wix give users the power to design, structure, and launch digital products with minimal technical knowledge.</p>
+        <p>These platforms are especially appealing to entrepreneurs, marketers, and designers who want to take control of their ideas without relying on a development team or learning complex programming languages.</p>
+
+        <div class="figures">
+          <img src="images/fig-tablet.jpg" alt="Browsing a magazine layout on a tablet" />
+          <img src="images/fig-brand.jpg" alt="Envelope and paper brand cards" />
+        </div>
+
+        <h2>Why No-Code Is Gaining Momentum</h2>
+        <p>As more teams look for faster ways to test ideas, no-code tools have moved from side projects into everyday product work. They shorten the path from concept to a live page, which is especially useful when a business needs to validate a design, campaign, or workflow before committing engineering time.</p>
+        <p>That speed does not replace careful product thinking. The same UI and UX principles still decide whether a site is clear, trustworthy, and easy to use — and those qualities are what ultimately support growth.</p>
+      </article>
+
+      <aside class="sidebar">
+        <form class="search" role="search" action="#" onsubmit="return false">
+          <input type="search" placeholder="Search Here..." aria-label="Search" />
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M10.4 10.4L13.2 13.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </form>
+
+        <section class="card">
+          <h3>About Author</h3>
+          <div class="author-row">
+            <img src="images/avatar.png" alt="Zaya Corinne" />
+            <div>
+              <strong>Zaya Corinne</strong>
+              <span>Tech &amp; Business Blogger</span>
+            </div>
+          </div>
+          <p class="bio">Zaya writes about the intersection of tech, startups, and modern business. Blending insight with experience, they share fresh perspectives for curious minds and ambitious builders.</p>
+        </section>
+
+        <section class="card">
+          <h3>Categories</h3>
+          <div class="chips">
+            <a class="chip" href="#">Business (7)</a>
+            <a class="chip" href="#">Career (2)</a>
+            <a class="chip" href="#">Design (3)</a>
+            <a class="chip" href="#">Entrepreneur (1)</a>
+            <a class="chip" href="#">Finance (2)</a>
+            <a class="chip" href="#">Marketing (2)</a>
+            <a class="chip" href="#">Portfolio (3)</a>
+            <a class="chip" href="#">Productivity (2)</a>
+            <a class="chip" href="#">Startup (1)</a>
+            <a class="chip" href="#">Tech (7)</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Recent Posts</h3>
+          <div class="recent">
+            <a class="recent-item" href="#">
+              <img src="images/thumb-cms.jpg" alt="" />
+              <div>
+                <time>Apr 1, 2025</time>
+                <strong>Blog with CMS Integration</strong>
+              </div>
+            </a>
+            <a class="recent-item" href="#">
+              <img src="images/thumb-shop.jpg" alt="" />
+              <div>
+                <time>Apr 1, 2025</time>
+                <strong>E-Commerce Product Showcase</strong>
+              </div>
+            </a>
+            <a class="recent-item" href="#">
+              <img src="images/thumb-portfolio.jpg" alt="" />
+              <div>
+                <time>Apr 1, 2025</time>
+                <strong>Interactive Portfolio Website</strong>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Tags</h3>
+          <div class="chips">
+            <a class="chip" href="#">Automation</a>
+            <a class="chip" href="#">Business</a>
+            <a class="chip" href="#">Design</a>
+            <a class="chip" href="#">Featured</a>
+            <a class="chip" href="#">UI/UX</a>
+            <a class="chip" href="#">Web</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function apply(theme) {
+        root.setAttribute("data-theme", theme);
+        if (location.hash.indexOf("theme=") !== -1 || theme === "dark") {
+          history.replaceState(null, "", "#theme=" + theme);
+        }
+      }
+      var fromHash = (location.hash.match(/theme=(light|dark)/) || [])[1];
+      apply(fromHash || "light");
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        apply(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+    })();
+  </script>
+</body>
+</html>
